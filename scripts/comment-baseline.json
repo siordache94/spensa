@@ -1,0 +1,8 @@
+{
+  "lines": 1,
+  "perRoot": {
+    "src": 1,
+    "supabase/functions": 0,
+    "scripts": 0
+  }
+}

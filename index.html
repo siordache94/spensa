@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <!-- Before first paint: mirror the persisted theme (key and colours in src/lib/settings.ts), so the ground and theme-color never flash. -->
+    <script>
+      (function () {
+        var saved = {}
+        try {
+          var parsed = JSON.parse(localStorage.getItem('spensa.settings') || '{}')
+          if (parsed && typeof parsed === 'object') saved = parsed
+        } catch (e) { /* private mode or bad JSON: keep the defaults */ }
+        var theme = saved.theme
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        var root = document.documentElement
+        root.classList.toggle('dark', theme === 'dark')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content',
+          theme === 'light' ? '#ffffff' : '#09090b')
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Spensa</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "minimumVersion": "3.56.0",
+  "ignoreBinaries": ["supabase"],
+  "ignoreExports": [
+    { "file": "src/components/ui/**", "exports": ["*"] }
+  ]
+}

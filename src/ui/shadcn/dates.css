@@ -1,0 +1,12 @@
+.sp-sh-field { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.sp-sh-label { color: var(--foreground); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.sp-sh-dim { color: var(--muted-foreground); font-size: 12px; line-height: 1.2; }
+.sp-sh-error { color: var(--destructive); font-size: 12px; }
+.sp-sh-date-trigger {
+  width: 100%;
+  min-height: 44px;
+  justify-content: space-between;
+  font-weight: 400;
+}
+.sp-sh-popover { width: auto; padding: 8px; z-index: 100; }
+.sp-sh-date-clear { width: 100%; min-height: 44px; }

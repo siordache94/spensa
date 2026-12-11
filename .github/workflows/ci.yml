@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # No "engines" field in package.json at time of writing; default to Node 22.
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verify (test + typecheck + lint + comment ratchet + build)
+        run: npm run verify
+
+  fallow:
+    runs-on: ubuntu-latest
+    # Non-blocking: `npx -y fallow` currently reports pre-existing findings
+    # (97 health findings above threshold). Make blocking (remove
+    # continue-on-error) once fallow is clean / baselined.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Ephemeral: fallow is not a dependency; npx fetches it without adding one.
+      - name: Fallow
+        run: npx -y fallow
